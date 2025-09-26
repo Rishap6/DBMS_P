@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Student</title>
+</head>
+<body>
+    <h1>Add a New Student</h1>
+    <a href="/faculty/dashboard"> &lt;-- Back to Dashboard</a>
+    <hr>
+
+    <form action="/faculty/add-student" method="POST">
+        <h3>Student Details</h3>
+        <div>
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <br>
+        <div>
+            <label for="roll_no">Roll Number:</label>
+            <input type="text" id="roll_no" name="roll_no" required>
+        </div>
+        <br>
+        <div>
+            <label for="class">Class:</label>
+            <input type="text" id="class" name="class">
+        </div>
+        <br>
+        <div>
+            <label for="department">Department:</label>
+            <input type="text" id="department" name="department">
+        </div>
+        
+        <hr>
+        <h3>Login Credentials</h3>
+        <p>This will create a login account for the student.</p>
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <br>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <br>
+        <button type="submit">Add Student</button>
+    </form>
+</body>
+</html>

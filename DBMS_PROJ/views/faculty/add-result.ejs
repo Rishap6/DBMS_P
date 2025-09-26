@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Student Results</title>
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">
+            <h1>Add Student Results</h1>
+            <a href="/faculty/dashboard" class="back-link">&lt;-- Back to Dashboard</a>
+        </div>
+        <div class="card-body">
+            <form action="/faculty/add-result" method="GET">
+                <div class="form-group">
+                    <label for="subject_id">Select Subject:</label>
+                    <select name="subject_id" id="subject_id" required>
+                        <option value="">--Please choose a subject--</option>
+                        <% if (locals.subjects) { %>
+                            <% subjects.forEach(subject => { %>
+                                <option value="<%= subject.subject_id %>" <%= (locals.selectedSubjectId == subject.subject_id) ? 'selected' : '' %> >
+                                    <%= subject.subject_name %>
+                                </option>
+                            <% }); %>
+                        <% } %>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-secondary">Fetch Students</button>
+            </form>
+            <hr>
+
+            <% if (locals.students) { %>
+                <% if (students.length > 0) { %>
+                    <h2>Entering Results for Selected Subject</h2>
+                    <form action="/faculty/save-result" method="POST">
+                        <input type="hidden" name="subject_id" value="<%= selectedSubjectId %>">
+                        
+                        <table class="styled-table">
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Name</th>
+                                    <th>Marks</th>
+                                    <th>Grade</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% students.forEach(student => { %>
+                                    <tr>
+                                        <td><%= student.roll_no %></td>
+                                        <td><%= student.name %></td>
+                                        <td>
+                                            <input type="number" name="results[<%= student.student_id %>][marks]" required>
+                                        </td>
+                                        <td>
+                                            <input type="text" name="results[<%= student.student_id %>][grade]" required>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                        <br>
+                        <button type="submit" class="btn btn-primary">Save Results</button>
+                    </form>
+                <% } else { %>
+                    <p>No students found for this subject's department.</p>
+                <% } %>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

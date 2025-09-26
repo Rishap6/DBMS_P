@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Report</title>
+    <style>
+        /* Inline CSS to ensure it renders correctly in the PDF */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            font-size: 12px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            color: #1a73e8;
+            font-size: 24px;
+            margin: 0;
+        }
+        .student-info {
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .student-info p {
+            margin: 5px 0;
+            /* Ensure key/value pairs stay on one line */
+            white-space: nowrap; 
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .section-title {
+            color: #1a73e8;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #1a73e8;
+            color: white;
+        }
+        .present { color: green; font-weight: bold; }
+        .absent { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Student Report: <%= student.name %></h1>
+    </div>
+
+    <div class="student-info">
+        <div>
+            <p><strong>Name:</strong> <%= student.name %></p>
+            <p><strong>Roll No:</strong> <%= student.roll_no %></p>
+        </div>
+        <div>
+            <p><strong>Class:</strong> <%= student.class %></p>
+            <p><strong>Department:</strong> <%= student.department %></p>
+        </div>
+    </div>
+
+    <h2 class="section-title">Attendance Record</h2>
+    <% if (attendance.length > 0) { %>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Subject</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% attendance.forEach(record => { %>
+                <tr>
+                    <td><%= record.date %></td>
+                    <td><%= record.subject_name %></td>
+                    <td class="<%= record.status.toLowerCase() %>"><%= record.status %></td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+    <% } else { %>
+        <p>No attendance records found.</p>
+    <% } %>
+
+    <h2 class="section-title">Result Summary</h2>
+    <% if (results.length > 0) { %>
+    <table>
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% results.forEach(record => { %>
+                <tr>
+                    <td><%= record.subject_name %></td>
+                    <td><%= record.marks %></td>
+                    <td><%= record.grade %></td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+    <% } else { %>
+        <p>No result records found.</p>
+    <% } %>
+
+</body>
+</html>

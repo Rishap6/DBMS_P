@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= locals.title || 'Student DBMS' %></title>
+    <link rel="stylesheet" href="/css/style.css"> </head>
+<body>
+    <% if (locals.user) { %>
+        <header class="main-header">
+            <div class="header-content">
+                <a href="/" class="logo">Student DBMS</a>
+                <nav>
+                    <span>Welcome, <%= user.username %></span>
+                    <a href="/logout" class="btn btn-secondary">Logout</a>
+                </nav>
+            </div>
+        </header>
+    <% } %>
+
+    <main class="container">
+        <%- body %>
+    </main>
+</body>
+</html>
